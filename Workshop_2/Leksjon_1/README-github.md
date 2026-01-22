@@ -71,12 +71,24 @@ Først la oss opprette en dafult action og se hvordan vi kan koble den til en ar
 Åpne **ci.yml** fila du lagde ovenfor og endre på bicep koden. Du kan for eksempel liste ut dato og antall filer i repo:
 
 ```yaml
-      - name: Run a simple script
-        run: |
+name: This is a script
+on:
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Run something
+        run: | 
           echo "Running a simple script"
           echo "Current date and time: $(date)"
-          echo "List of files in the repository:"
           ls -la
+
 ```
 
 Sjekk inn koden og lag en PR til deg selv. Se at pipeline kjører når du ber om PR.
